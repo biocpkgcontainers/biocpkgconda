@@ -11,7 +11,7 @@ from pathlib import Path
 
 from . import Error
 
-USER_AGENT = "biocpkgconda (+https://github.com/almahmoud/biocpkgconda)"
+USER_AGENT = "biocpkgconda (+https://github.com/biocpkgcontainers/biocpkgconda)"
 TIMEOUT = 60
 RETRIES = 3
 sleep = time.sleep

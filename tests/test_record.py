@@ -274,6 +274,6 @@ class FailTest(unittest.TestCase):
 
 class SourceUrlTest(unittest.TestCase):
     def test_source_url(self):
-        self.assertEqual(config.source_url("almahmoud/biocpkgconda", {}), "https://github.com/almahmoud/biocpkgconda")
+        self.assertEqual(config.source_url("biocpkgcontainers/biocpkgconda", {}), "https://github.com/biocpkgcontainers/biocpkgconda")
         self.assertEqual(config.source_url("x/y", {"GITHUB_SERVER_URL": "https://ghe.example/",
                                                    "GITHUB_REPOSITORY": "Org/Repo"}), "https://ghe.example/Org/Repo")

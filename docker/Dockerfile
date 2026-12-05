@@ -31,10 +31,10 @@ ENV HOME=/home/builder \
 
 LABEL org.opencontainers.image.title=biocpkgconda-builder \
       org.opencontainers.image.description="Builds Bioconductor and CRAN conda packages with rattler-build" \
-      org.opencontainers.image.source=https://github.com/almahmoud/biocpkgconda \
-      org.opencontainers.image.url=https://github.com/almahmoud/biocpkgconda \
+      org.opencontainers.image.source=https://github.com/biocpkgcontainers/biocpkgconda \
+      org.opencontainers.image.url=https://github.com/biocpkgcontainers/biocpkgconda \
       org.opencontainers.image.licenses=MIT \
-      org.opencontainers.image.authors=https://github.com/almahmoud/biocpkgconda \
+      org.opencontainers.image.authors=https://github.com/biocpkgcontainers/biocpkgconda \
       org.opencontainers.image.vendor=biocpkgconda \
       org.opencontainers.image.version=${BIOCONDUCTOR_VERSION} \
       org.opencontainers.image.base.name=${BASE_IMAGE}

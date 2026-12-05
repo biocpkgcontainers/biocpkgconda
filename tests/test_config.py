@@ -8,7 +8,7 @@ from biocpkgconda import Error, __main__, config
 
 ROOT = Path(__file__).resolve().parent.parent
 CHANNEL = (ROOT / "channel.toml").read_text()
-IMAGE = '# image = "ghcr.io/almahmoud/biocpkgconda-builder:3.23"'
+IMAGE = '# image = "ghcr.io/biocpkgcontainers/biocpkgconda-builder:3.23"'
 
 
 def load(text):
@@ -48,8 +48,8 @@ class ChannelTest(unittest.TestCase):
             '"workflows"]': '"books"]',
             'url = "https://conda.biocpkgcontainers.org"': 'url = "http://example.org"',
             'url = "https://conda.biocpkgcontainers.org"\n': 'url = "https://conda.example.org/bioc"\n',
-            '# registry = "ghcr.io/almahmoud/biocpkgconda"': 'registry = "ghcr.io/Almahmoud/biocpkgconda"',
-            '# registry = "ghcr.io/almahmoud/biocpkgconda"\n': 'registry = "ghcr.io:5000/almahmoud/biocpkgconda"\n',
+            '# registry = "ghcr.io/biocpkgcontainers/biocpkgconda"': 'registry = "ghcr.io/Biocpkgcontainers/biocpkgconda"',
+            '# registry = "ghcr.io/biocpkgcontainers/biocpkgconda"\n': 'registry = "ghcr.io:5000/biocpkgcontainers/biocpkgconda"\n',
             'pinning = "b7dd': 'pinning = "zzzz',
         }
         for old, new in cases.items():
@@ -68,9 +68,9 @@ class ChannelTest(unittest.TestCase):
                 self.assertIn(name, load(CHANNEL.replace('upstream = ["conda-forge"]', f'upstream = ["{name}"]', 1)).upstream)
 
     def test_invalid_image(self):
-        for image in ('"ghcr.io/almahmoud/biocpkgconda-builder"', '"ghcr.io/Almahmoud/biocpkgconda-builder:3.23"',
-                      '"ghcr.io:5000/almahmoud/biocpkgconda-builder:3.23"', '"biocpkgconda-builder:3.23"',
-                      '"ghcr.io/almahmoud/biocpkgconda-builder@sha256:abc"', "3.23"):
+        for image in ('"ghcr.io/biocpkgcontainers/biocpkgconda-builder"', '"ghcr.io/Biocpkgcontainers/biocpkgconda-builder:3.23"',
+                      '"ghcr.io:5000/biocpkgcontainers/biocpkgconda-builder:3.23"', '"biocpkgconda-builder:3.23"',
+                      '"ghcr.io/biocpkgcontainers/biocpkgconda-builder@sha256:abc"', "3.23"):
             with self.subTest(image=image), self.assertRaises(Error):
                 load(CHANNEL.replace(IMAGE, f"image = {image}"))
 
@@ -90,13 +90,13 @@ class ChannelTest(unittest.TestCase):
 class RegistryReferenceTest(unittest.TestCase):
     def test_from_environment(self):
         channel = config.load_channel(ROOT / "channel.toml")
-        self.assertEqual(config.registry_reference(channel, {"GITHUB_REPOSITORY": "AlMahmoud/BiocPkgConda"}),
-                         ("ghcr.io", "almahmoud/biocpkgconda"))
+        self.assertEqual(config.registry_reference(channel, {"GITHUB_REPOSITORY": "BiocPkgContainers/BiocPkgConda"}),
+                         ("ghcr.io", "biocpkgcontainers/biocpkgconda"))
         with self.assertRaises(Error):
             config.registry_reference(channel, {})
 
     def test_configured(self):
-        channel = load(CHANNEL.replace('# registry = "ghcr.io/almahmoud/biocpkgconda"',
+        channel = load(CHANNEL.replace('# registry = "ghcr.io/biocpkgcontainers/biocpkgconda"',
                                        'registry = "ghcr.io/example/conda-channel"'))
         self.assertEqual(config.registry_reference(channel, {"GITHUB_REPOSITORY": "other/repo"}),
                          ("ghcr.io", "example/conda-channel"))
@@ -105,8 +105,8 @@ class RegistryReferenceTest(unittest.TestCase):
 class BuilderImageTest(unittest.TestCase):
     def test_from_environment(self):
         channel = config.load_channel(ROOT / "channel.toml")
-        self.assertEqual(config.builder_image(channel, {"GITHUB_REPOSITORY": "AlMahmoud/BiocPkgConda"}),
-                         "ghcr.io/almahmoud/biocpkgconda-builder:3.23")
+        self.assertEqual(config.builder_image(channel, {"GITHUB_REPOSITORY": "BiocPkgContainers/BiocPkgConda"}),
+                         "ghcr.io/biocpkgcontainers/biocpkgconda-builder:3.23")
         with self.assertRaises(Error):
             config.builder_image(channel, {})
 
@@ -120,8 +120,8 @@ class BuilderImageTest(unittest.TestCase):
 
     def test_command(self):
         with tempfile.TemporaryDirectory() as tmp:
-            environ = {"GITHUB_REPOSITORY": "almahmoud/biocpkgconda", "GITHUB_OUTPUT": f"{tmp}/output"}
+            environ = {"GITHUB_REPOSITORY": "biocpkgcontainers/biocpkgconda", "GITHUB_OUTPUT": f"{tmp}/output"}
             with mock.patch.dict(os.environ, environ):
                 self.assertEqual(__main__.main(["builder-image", "--config", str(ROOT)]), 0)
             self.assertEqual(Path(environ["GITHUB_OUTPUT"]).read_text(),
-                             "image=ghcr.io/almahmoud/biocpkgconda-builder:3.23\n")
+                             "image=ghcr.io/biocpkgcontainers/biocpkgconda-builder:3.23\n")

@@ -70,13 +70,13 @@ Some packages are not built: those that depend on packages in none of Bioconduct
 
 ## Build status
 
-The [Sync channel](https://github.com/almahmoud/biocpkgconda/actions/workflows/sync.yml) workflow runs every six hours and after each batch of builds. Its run summary counts the packages in each state per platform, and lists the packages that are not built with the reason and the number of packages they hold back.
+The [Sync channel](https://github.com/biocpkgcontainers/biocpkgconda/actions/workflows/sync.yml) workflow runs every six hours and after each batch of builds. Its run summary counts the packages in each state per platform, and lists the packages that are not built with the reason and the number of packages they hold back.
 
-In a [Build packages](https://github.com/almahmoud/biocpkgconda/actions/workflows/build.yml) run, the build job of each package shows the rattler-build log and keeps the rendered recipe as a run artifact for 14 days.
+In a [Build packages](https://github.com/biocpkgcontainers/biocpkgconda/actions/workflows/build.yml) run, the build job of each package shows the rattler-build log and keeps the rendered recipe as a run artifact for 14 days.
 
 ## Reporting a broken package
 
-Open an [issue](https://github.com/almahmoud/biocpkgconda/issues) with the conda package name, the platform, and the error message or the failing build job.
+Open an [issue](https://github.com/biocpkgcontainers/biocpkgconda/issues) with the conda package name, the platform, and the error message or the failing build job.
 
 ## Fixing a package
 
@@ -134,19 +134,19 @@ Run the tests with `python -m unittest`.
 
 ## Building a package locally
 
-`linux-64` and `noarch` packages are built in `ghcr.io/almahmoud/biocpkgconda-builder:3.23`, which holds the pinned rattler-build and conda-forge build settings. With Docker and network access, from the repository root:
+`linux-64` and `noarch` packages are built in `ghcr.io/biocpkgcontainers/biocpkgconda-builder:3.23`, which holds the pinned rattler-build and conda-forge build settings. With Docker and network access, from the repository root:
 
 ```sh
 mkdir -p work
 
 docker run --rm --init --platform linux/amd64 --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
   -v "$PWD:/work:ro" -v "$PWD/work:/work/work" -w /work \
-  ghcr.io/almahmoud/biocpkgconda-builder:3.23 \
+  ghcr.io/biocpkgcontainers/biocpkgconda-builder:3.23 \
   python -m biocpkgconda recipe --target linux-64/DESeq2 --out work/recipe
 
 docker run --rm --init --platform linux/amd64 --user "$(id -u):$(id -g)" --cap-drop ALL --security-opt no-new-privileges \
-  -e GITHUB_REPOSITORY=almahmoud/biocpkgconda -v "$PWD:/work:ro" -v "$PWD/work:/work/work" -w /work \
-  ghcr.io/almahmoud/biocpkgconda-builder:3.23 \
+  -e GITHUB_REPOSITORY=biocpkgcontainers/biocpkgconda -v "$PWD:/work:ro" -v "$PWD/work:/work/work" -w /work \
+  ghcr.io/biocpkgcontainers/biocpkgconda-builder:3.23 \
   python -m biocpkgconda build --recipe work/recipe --output-dir work/out \
     --variant-config /opt/conda-build-config/conda_build_config.yaml
 ```
@@ -162,7 +162,7 @@ The build runs the package's own `configure` and `Makevars`, so the container se
 | `patches/` | Source patches named in `overrides.toml`, one directory per package |
 | `sysreqs.toml` | `SystemRequirements` rules |
 | `biocpkgconda/` | Metadata, recipe rendering, planning, indexing and publishing (`python -m biocpkgconda --help`) |
-| `docker/` | Builder image `ghcr.io/almahmoud/biocpkgconda-builder:<Bioconductor version>`, based on `ghcr.io/bioconductor/r-ver` |
+| `docker/` | Builder image `ghcr.io/biocpkgcontainers/biocpkgconda-builder:<Bioconductor version>`, based on `ghcr.io/bioconductor/r-ver` |
 | `.github/workflows/` | `sync.yml` plans and dispatches builds; `build.yml` runs `package.yml` for each target, which builds, tests and publishes it; `builder-image.yml` publishes the builder image; `tests.yml` runs the unit tests |
 
 ## License
